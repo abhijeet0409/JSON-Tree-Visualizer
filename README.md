@@ -27,43 +27,6 @@ Easily upload JSON files, paste raw JSON, or search keys within complex structur
 
 ---
 
-## 📦 Installation
-
-Clone the repository and install dependencies:
-
-```bash
-git clone https://github.com/your-username/json-tree-visualizer.git
-cd json-tree-visualizer
-npm install
-```
-
----
-
-## ▶️ Run Locally
-
-Start the development server:
-
-```bash
-npm run dev
-```
-
-Now open the app in your browser at:  
-👉 **http://localhost:5173/**
-
----
-
-## 📤 Build for Production
-
-```bash
-npm run build
-```
-
-To preview your production build:
-```bash
-npm run preview
-```
-
----
 
 ## 📁 File Upload Support
 
@@ -111,7 +74,3 @@ You can easily deploy using any of these:
 💼 Developer | 💡 Creator of JSON Tree Visualizer
 
 ---
-
-## 🪪 License
-
-This project is licensed under the **MIT License** — feel free to modify and use it.
