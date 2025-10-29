@@ -1,76 +1,16 @@
-# 📘 JSON Tree Visualizer
+# React + Vite
 
-A beautiful and interactive web app built with **React + Vite** to visualize JSON data as a dynamic, collapsible tree.  
-Easily upload JSON files, paste raw JSON, or search keys within complex structures.
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
----
+Currently, two official plugins are available:
 
-## 🚀 Features
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
 
-- 📂 **Upload JSON File** — Load and visualize your local JSON files instantly.  
-- ✍️ **Paste JSON** — Paste JSON directly into the text area.  
-- 🌳 **Interactive Tree** — Visualize JSON as an expandable/collapsible graph.  
-- 🔍 **Search Keys or Values** — Quickly find nodes in your JSON structure.  
-- 🌗 **Light/Dark Mode** — Seamlessly toggle between themes.  
-- 🎮 **Move Canvas** — Navigate using arrow controls (up, down, left, right).  
-- ♻️ **Refresh & Clear Options** — Start over or re-render with one click.  
-- 📱 **Fully Responsive** — Works smoothly on all screen sizes.
+## React Compiler
 
----
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-## 🛠️ Tech Stack
+## Expanding the ESLint configuration
 
-- ⚛️ **React.js (Vite)**  
-- 🎨 **CSS (Custom Styled)**  
-- 🧭 **React Flow** for graph visualization  
-- 💡 **JavaScript (ES6)**
-
----
-
-
-## 📁 File Upload Support
-
-You can upload any **valid JSON** file — for example:
-
-```json
-{
-  "name": "Asha",
-  "age": 25,
-  "skills": ["React", "JavaScript", "Node.js"],
-  "address": {
-    "city": "Pune",
-    "country": "India"
-  }
-}
-```
-
-Invalid JSON (like missing commas or quotes) will show an error message.
-
----
-
-## 💻 Keyboard / Navigation Controls
-
-| Key | Action |
-|-----|--------|
-| ⬆️ | Move Up |
-| ⬇️ | Move Down |
-| ⬅️ | Move Left |
-| ➡️ | Move Right |
-
----
-
-## 🌐 Deployment
-
-You can easily deploy using any of these:
-- **Vercel** → `vercel --prod`
-- **Netlify** → drag & drop `dist/` folder
-- **GitHub Pages** → use `vite-plugin-gh-pages`
-
----
-
-## 🧠 Author
-
-**Abhijeet Sharma**  
-💼 Developer | 💡 Creator of JSON Tree Visualizer
-
----
+If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
