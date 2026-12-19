@@ -1,4 +1,4 @@
-import React, { useState, useCallback } from "react";
+import React, { useState } from "react";
 import ReactFlow, {
   Background,
   Controls,
@@ -9,6 +9,7 @@ import ReactFlow, {
 } from "reactflow";
 import "reactflow/dist/style.css";
 import "./App.css";
+import { buildJsonTree } from "./jsonTree.js";
 
 function JSONTreeVisualizerInner() {
   const [input, setInput] = useState('{\n  "name": "Asha",\n  "age": 22\n}');
@@ -45,85 +46,30 @@ function JSONTreeVisualizerInner() {
     },
   };
 
-  // --- Build JSON tree ---
-  const buildTree = useCallback(
-    (data, parentId = null, depth = 0, index = 0, path = "$") => {
-      const id = `${path}-${Math.random().toString(36).substr(2, 5)}`;
-      const nodes = [];
-      const edges = [];
-
-      let label = "";
-      let color = "";
-
-      if (Array.isArray(data)) {
-        label = "Array";
-        color = "#2E7D32";
-      } else if (typeof data === "object" && data !== null) {
-        label = "Object";
-        color = "#1976D2";
-      } else {
-        label = `${data}`;
-        color = "#F9A825";
-      }
-
-      const x = index * (NODE_WIDTH + H_SPACING);
-      const y = depth * (NODE_HEIGHT + V_SPACING);
-
-      nodes.push({
-        id,
-        data: { label: `${path}: ${label}`, value: data, path },
-        position: { x, y },
-        style: {
-          background: color,
-          color: "#fff",
-          padding: 10,
-          borderRadius: 10,
-          fontSize: 13,
-          border: `1px solid ${colors[theme].nodeBorder}`,
-          textAlign: "center",
-          width: NODE_WIDTH,
-          boxShadow: "0px 2px 8px rgba(0,0,0,0.2)",
-          cursor: "pointer",
-        },
-      });
-
-      if (parentId) {
-        edges.push({ id: `e-${parentId}-${id}`, source: parentId, target: id });
-      }
-
-      if (typeof data === "object" && data !== null) {
-        Object.entries(data).forEach(([key, value], i) => {
-          const childPath = Array.isArray(data)
-            ? `${path}[${i}]`
-            : `${path}.${key}`;
-          const { nodes: childNodes, edges: childEdges } = buildTree(
-            value,
-            id,
-            depth + 1,
-            i,
-            childPath
-          );
-          nodes.push(...childNodes);
-          edges.push(...childEdges);
-        });
-      }
-
-      return { nodes, edges };
-    },
-    [theme]
-  );
-
   // --- Visualize JSON ---
   const visualizeJSON = (jsonText) => {
     try {
       const parsed = JSON.parse(jsonText);
-      const { nodes: builtNodes, edges: builtEdges } = buildTree(parsed);
+      const { nodes: layout, edges: builtEdges } = buildJsonTree(parsed, {
+        xGap: NODE_WIDTH + H_SPACING, yGap: NODE_HEIGHT + V_SPACING,
+      });
+      const builtNodes = layout.map(({ kind, ...node }) => ({
+        ...node,
+        style: {
+          background: { Array: "#2E7D32", Object: "#1976D2", Value: "#F9A825" }[kind],
+          color: "#fff", padding: 10, borderRadius: 10, fontSize: 13,
+          border: `1px solid ${colors[theme].nodeBorder}`, textAlign: "center",
+          width: NODE_WIDTH, boxShadow: "0px 2px 8px rgba(0,0,0,0.2)", cursor: "pointer",
+        },
+      }));
+      setSelectedNode(null);
       setNodes(builtNodes);
       setEdges(builtEdges);
       setError("");
       setSearchMessage("");
     } catch (err) {
-      setError("Invalid JSON structure");
+      setError(err instanceof RangeError ? err.message : "Invalid JSON structure");
+      setSelectedNode(null);
       setNodes([]);
       setEdges([]);
     }
@@ -207,7 +153,8 @@ function JSONTreeVisualizerInner() {
     const file = e.target.files[0];
     if (!file) return;
 
-    if (!file.name.endsWith(".json")) {
+    setUploadedJSON(null);
+    if (!file.name.toLowerCase().endsWith(".json")) {
       setError("Please upload a valid .json file");
       return;
     }
@@ -225,6 +172,7 @@ function JSONTreeVisualizerInner() {
         setError("Invalid JSON in uploaded file");
       }
     };
+    reader.onerror = () => setError("Could not read the JSON file");
     reader.readAsText(file);
   };
 
